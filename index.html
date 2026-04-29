@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mero Ghar Ko Swad – The Taste of Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #8B1A1A;
+      --red-light: #C0392B;
+      --green: #1B4332;
+      --green-light: #2D6A4F;
+      --mustard: #D4A017;
+      --mustard-light: #F0C040;
+      --cream: #FAF3E0;
+      --cream-dark: #EDE0C4;
+      --brown: #5C3317;
+      --text: #2C1810;
+      --white: #FFFDF7;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Crimson Text', Georgia, serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── PATTERN BORDER ── */
+    .pattern-border {
+      height: 12px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--red) 0px, var(--red) 12px,
+        var(--mustard) 12px, var(--mustard) 24px,
+        var(--green) 24px, var(--green) 36px,
+        var(--mustard) 36px, var(--mustard) 48px
+      );
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--green);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--mustard);
+      letter-spacing: 0.5px;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-family: 'Crimson Text', serif;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--mustard); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--cream);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      background: linear-gradient(135deg, var(--green) 0%, #0D2B1D 50%, var(--red) 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 750px; }
+    .hero-logo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 4px solid var(--mustard);
+      box-shadow: 0 0 40px rgba(212, 160, 23, 0.4);
+      margin: 0 auto 30px;
+      animation: floatLogo 4s ease-in-out infinite;
+      background: radial-gradient(circle at 30% 30%, #C0392B, #5C1010);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--mustard);
+      font-family: 'Tiro Devanagari Hindi', serif;
+      text-align: center;
+      padding: 12px;
+    }
+    .hero-logo .logo-deva {
+      font-size: 1.4rem;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .hero-logo .logo-en {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.85;
+    }
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .hero-devanagari {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      color: var(--mustard);
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      opacity: 0.9;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero-title span { color: var(--mustard); }
+    .hero-tagline {
+      font-size: 1.25rem;
+      color: var(--cream);
+      font-style: italic;
+      margin-bottom: 32px;
+      opacity: 0.9;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+    .badge {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(212,160,23,0.5);
+      color: var(--mustard-light);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-family: 'Crimson Text', serif;
+      letter-spacing: 0.5px;
+    }
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: white;
+      padding: 16px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+      transition: all 0.3s;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+    .btn-whatsapp:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 32px rgba(37,211,102,0.5);
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 6px 36px rgba(37,211,102,0.7); }
+    }
+    .whatsapp-icon {
+      width: 22px;
+      height: 22px;
+      fill: white;
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 80px 20px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--mustard);
+      margin-bottom: 8px;
+      font-family: 'Crimson Text', serif;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 900;
+      color: var(--red);
+      margin-bottom: 16px;
+    }
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--mustard));
+      margin: 16px 0 32px;
+      border-radius: 2px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-label-img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 12px;
+      box-shadow: 0 16px 48px rgba(139,26,26,0.2);
+      border: 3px solid var(--mustard);
+      background:
+        radial-gradient(circle at 50% 28%, rgba(240,192,64,0.25), transparent 55%),
+        linear-gradient(160deg, var(--red) 0%, #5C1010 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--cream);
+    }
+    .about-label-img .label-deva {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+      color: var(--mustard);
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+    .about-label-img .label-divider {
+      width: 60px;
+      height: 2px;
+      background: var(--mustard);
+      margin: 10px auto 14px;
+      opacity: 0.7;
+    }
+    .about-label-img .label-en {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+      letter-spacing: 1px;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .about-label-img .label-tag {
+      font-style: italic;
+      font-size: 0.95rem;
+      opacity: 0.85;
+      margin-bottom: 18px;
+    }
+    .about-label-img .label-jar {
+      font-size: 3.2rem;
+      margin: 6px 0 10px;
+    }
+    .about-label-img .label-by {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--mustard-light);
+      opacity: 0.85;
+    }
+    .about-text p {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: #3a2010;
+      margin-bottom: 16px;
+    }
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .trust-badge {
+      background: var(--cream);
+      border: 2px solid var(--mustard);
+      color: var(--brown);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── PRODUCTS ── */
+    #products { background: var(--cream); }
+    .product-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 40px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--red);
+      width: fit-content;
+    }
+    .tab-btn {
+      padding: 12px 32px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: all 0.3s;
+      background: white;
+      color: var(--red);
+    }
+    .tab-btn.active {
+      background: var(--red);
+      color: white;
+    }
+    .tab-btn:hover:not(.active) { background: var(--cream-dark); }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .product-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid var(--cream-dark);
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 36px rgba(139,26,26,0.15);
+    }
+    .product-img-wrap {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-img-bg-nonveg {
+      background: linear-gradient(135deg, #FFF5E0, #FFE4C4);
+    }
+    .product-img-bg-veg {
+      background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+    }
+    .product-bottle-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-badge-nonveg {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--red);
+      color: white;
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: 'Crimson Text', serif;
+      font-weight: 600;
+    }
+    .product-badge-veg {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--green);
+      color: white;
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: 'Crimson Text', serif;
+      font-weight: 600;
+    }
+    .product-info { padding: 18px; }
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .product-desc {
+      font-size: 0.9rem;
+      color: #6b5040;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .product-price {
+      font-size: 0.95rem;
+      color: var(--red);
+      font-weight: 600;
+    }
+    .custom-pickle-card {
+      background: linear-gradient(135deg, var(--green), #0D2B1D);
+      color: white;
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .custom-pickle-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--mustard);
+    }
+    .custom-pickle-card p { opacity: 0.9; font-size: 1rem; }
+    .btn-outline-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid var(--mustard);
+      color: var(--mustard);
+      padding: 10px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      transition: all 0.3s;
+      margin-top: 8px;
+    }
+    .btn-outline-white:hover {
+      background: var(--mustard);
+      color: var(--green);
+    }
+
+    /* ── OFFERS ── */
+    #offers { background: var(--green); }
+    #offers .section-title { color: var(--mustard); }
+    #offers .section-label { color: rgba(255,255,255,0.6); }
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .offer-card {
+      background: rgba(255,255,255,0.08);
+      border: 2px solid rgba(212,160,23,0.3);
+      border-radius: 16px;
+      padding: 28px;
+      color: white;
+      transition: all 0.3s;
+    }
+    .offer-card:hover {
+      background: rgba(255,255,255,0.13);
+      border-color: var(--mustard);
+      transform: translateY(-4px);
+    }
+    .offer-icon { font-size: 2.5rem; margin-bottom: 14px; }
+    .offer-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--mustard);
+      margin-bottom: 8px;
+    }
+    .offer-card p { opacity: 0.85; font-size: 1rem; line-height: 1.6; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--cream-dark); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+      border-left: 4px solid var(--mustard);
+    }
+    .stars { color: var(--mustard); font-size: 1.1rem; margin-bottom: 12px; }
+    .testimonial-text {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #3a2010;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+    .testimonial-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .testimonial-location { font-size: 0.85rem; color: #8a7060; }
+
+    /* ── ORDER ── */
+    #order {
+      background: linear-gradient(135deg, var(--red) 0%, #5C1010 100%);
+      text-align: center;
+    }
+    #order .section-title { color: var(--mustard); }
+    #order .section-label { color: rgba(255,255,255,0.6); }
+    .order-text { color: rgba(255,255,255,0.9); font-size: 1.1rem; max-width: 600px; margin: 0 auto 32px; line-height: 1.8; }
+    .order-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+    .order-info-item {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    .btn-wa-large {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #25D366;
+      color: white;
+      padding: 18px 44px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.3);
+      transition: all 0.3s;
+    }
+    .btn-wa-large:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.4);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0D1A0F;
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 36px 20px;
+    }
+    footer .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--mustard);
+      margin-bottom: 8px;
+    }
+    footer p { font-size: 0.9rem; line-height: 1.8; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--green); padding: 16px 20px; gap: 16px; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .product-tabs { width: 100%; }
+      .tab-btn { flex: 1; padding: 12px 16px; font-size: 0.9rem; }
+      section { padding: 60px 16px; }
+    }
+
+    /* ── TAB PANE ── */
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* FLOATING WA */
+    .float-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      background: #25D366;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      text-decoration: none;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-wa svg { width: 30px; height: 30px; fill: white; }
+  </style>
+</head>
+<body>
+
+<div class="pattern-border"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-brand">मेरो घरको स्वाद</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#offers">Offers</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#order">Order</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-logo" aria-label="Mero Ghar Ko Swad logo">
+      <div class="logo-deva">मेरो<br/>घरको<br/>स्वाद</div>
+      <div class="logo-en">Taste of Home</div>
+    </div>
+    <div class="hero-devanagari">मेरो घरको स्वाद</div>
+    <h1 class="hero-title">Homemade Pickles with<br/><span>Authentic Nepali Taste</span></h1>
+    <p class="hero-tagline">"The Taste of Home" — by Sulochana Shrestha, Kathmandu</p>
+    <div class="hero-badges">
+      <span class="badge">🏡 Homemade</span>
+      <span class="badge">🌿 No Preservatives</span>
+      <span class="badge">✨ Fresh Ingredients</span>
+      <span class="badge">🔥 Limited Batch</span>
+      <span class="badge">🥩 Veg & Non-Veg</span>
+    </div>
+    <a href="https://wa.me/9779763241769?text=Hello%2C%20I%20would%20like%20to%20order%20pickles%20from%20Mero%20Ghar%20Ko%20Swad!" class="btn-whatsapp" target="_blank">
+      <svg class="whatsapp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Order Now on WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-image-wrap">
+        <div class="about-label-img" role="img" aria-label="Mero Ghar Ko Swad pickle label">
+          <div class="label-deva">मेरो घरको स्वाद</div>
+          <div class="label-divider"></div>
+          <div class="label-en">MERO GHAR KO SWAD</div>
+          <div class="label-tag">"The Taste of Home"</div>
+          <div class="label-jar">🫙</div>
+          <div class="label-by">By Sulochana Shrestha • Kathmandu</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">Made with Love & Tradition</h2>
+        <div class="divider"></div>
+        <p>Mero Ghar Ko Swad is a homemade pickle brand based in Kathmandu, lovingly run by <strong>Sulochana Shrestha</strong>. Every jar carries the warmth of authentic Nepali home cooking — the kind that brings back memories of family gatherings and grandmother's kitchen.</p>
+        <p>Sulochana's recipes bring together the rich culinary heritage of Nepal, passed down through generations. Using only fresh, locally sourced ingredients with zero artificial preservatives, each batch is prepared with meticulous hygiene and genuine care.</p>
+        <p>From spicy Masu Ko Achar to tangy vegetable pickles — every flavor tells the story of home.</p>
+        <div class="trust-badges">
+          <span class="trust-badge">🏡 Homemade</span>
+          <span class="trust-badge">🌿 No Preservatives</span>
+          <span class="trust-badge">🧼 Hygienic Preparation</span>
+          <span class="trust-badge">🌶️ Fresh Ingredients</span>
+          <span class="trust-badge">📦 Small Batch</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-inner">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Our Pickles</h2>
+    <div class="divider"></div>
+    <div class="product-tabs">
+      <button class="tab-btn active" onclick="switchTab('nonveg', this)">🥩 Non-Veg Pickles</button>
+      <button class="tab-btn" onclick="switchTab('veg', this)">🥦 Veg Pickles</button>
+    </div>
+
+    <!-- Non-Veg -->
+    <div class="tab-pane active" id="tab-nonveg">
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-img-wrap product-img-bg-nonveg">
+            <div style="font-size:4rem">🐔</div>
+            <span class="product-badge-nonveg">Non-Veg</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">🐔 Chicken Pickle</div>
+            <div class="product-desc">Tender chicken slow-cooked with mustard oil, chili, turmeric and aromatic spices. A classic Nepali favorite.</div>
+            <div class="product-price">Starting from Rs. 350 / jar</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img-wrap product-img-bg-nonveg">
+            <div style="font-size:4rem">🫙</div>
+            <span class="product-badge-nonveg">Non-Veg</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">🐃 Buff Pickle</div>
+            <div class="product-desc">Slow-cooked buff in traditional Nepali spices — rich, bold and deeply flavorful. Best served with beaten rice.</div>
+            <div class="product-price">Starting from Rs. 350 / jar</div>
+          </div>
+        </div>
+        <div class="custom-pickle-card">
+          <div style="font-size:3rem">✨</div>
+          <h3>Custom Meat Pickle — On Request</h3>
+          <p>Can't find what you're looking for? We take custom orders! Tell us your preferred meat and spice level and we'll craft a pickle just for you.</p>
+          <a href="https://wa.me/9779763241769?text=Hi%2C%20I%20would%20like%20to%20order%20a%20custom%20meat%20pickle%20please!" class="btn-outline-white" target="_blank">
+            💬 Request on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Veg -->
+    <div class="tab-pane" id="tab-veg">
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-img-wrap product-img-bg-veg">
+            <div style="font-size:4rem">🥕</div>
+            <span class="product-badge-veg">Veg</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Radish (Mula) Pickle</div>
+            <div class="product-desc">Crisp radish slices fermented with sesame seeds, fenugreek and chili. Tangy, crunchy and full of flavor.</div>
+            <div class="product-price">Starting from Rs. 200 / jar</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img-wrap product-img-bg-veg">
+            <div style="font-size:4rem">🌶️</div>
+            <span class="product-badge-veg">Veg</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Chili Pickle</div>
+            <div class="product-desc">For the bold and the brave! Fiery green chili pickled in mustard oil with a secret blend of Nepali spices.</div>
+            <div class="product-price">Starting from Rs. 200 / jar</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img-wrap product-img-bg-veg">
+            <div style="font-size:4rem">🥦</div>
+            <span class="product-badge-veg">Veg</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Cauliflower Pickle</div>
+            <div class="product-desc">Lightly fermented cauliflower with turmeric and dried chili. A household staple in every Nepali kitchen.</div>
+            <div class="product-price">Starting from Rs. 200 / jar</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img-wrap product-img-bg-veg">
+            <div style="font-size:4rem">🥗</div>
+            <span class="product-badge-veg">Veg</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Mixed Vegetable Pickle</div>
+            <div class="product-desc">A medley of seasonal vegetables blended with traditional spices. Every jar is a little different and always delicious.</div>
+            <div class="product-price">Starting from Rs. 250 / jar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top:28px; font-size:0.95rem; color:#8a7060; font-style:italic;">* Prices are based on current market rates and may vary by season and batch size.</p>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section id="offers">
+  <div class="section-inner">
+    <div class="section-label">Special Deals</div>
+    <h2 class="section-title" style="color:var(--mustard)">Combo & Festival Offers</h2>
+    <div class="divider"></div>
+    <div class="offers-grid">
+      <div class="offer-card">
+        <div class="offer-icon">🎁</div>
+        <h3>Combo Pack</h3>
+        <p>Choose any 3 pickles of your choice and get a special combo discount. Mix and match veg and non-veg!</p>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon">🪔</div>
+        <h3>Festival Gift Sets</h3>
+        <p>Beautiful gifting sets during festivals — curated pickle hampers for families, friends, and loved ones.</p>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon">📦</div>
+        <h3>Bulk Orders</h3>
+        <p>Planning an event or feeding a large family? Contact us for special pricing on bulk orders. Delivery in Kathmandu Valley.</p>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon">🌶️</div>
+        <h3>Limited Batch Alert</h3>
+        <p>Our pickles are made fresh in small batches. Order early to secure yours — "Made Fresh at Home, Order Today!"</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <a href="https://wa.me/9779763241769?text=Hi%2C%20I'd%20like%20to%20know%20about%20your%20combo%20packs%20and%20offers!" class="btn-outline-white" target="_blank" style="font-size:1.05rem;padding:14px 32px;">
+        💬 Ask About Offers on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="section-label">Customer Love</div>
+    <h2 class="section-title">What People Say</h2>
+    <div class="divider"></div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The Buff Pickle is absolutely incredible — tastes exactly like what my mother used to make. I've ordered 4 times already and I keep coming back!"</p>
+        <div class="testimonial-name">Anita Maharjan</div>
+        <div class="testimonial-location">Patan, Kathmandu</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Ordered the Mixed Veg and Chili Pickle combo for my family. Freshness is unmatched — you can really tell it's homemade with love. Highly recommend!"</p>
+        <div class="testimonial-name">Raju Tamang</div>
+        <div class="testimonial-location">Bhaktapur</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Gifted a festival hamper to my friends and everyone loved it! The packaging is cute and the taste is authentic. Will definitely order again for the next festival."</p>
+        <div class="testimonial-name">Priya Shrestha</div>
+        <div class="testimonial-location">Lalitpur</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Finally found a Chicken Pickle that hits the right spice levels. No artificial taste, no shortcuts — pure Nepali home flavor. Sulochana didi is amazing!"</p>
+        <div class="testimonial-name">Bikash KC</div>
+        <div class="testimonial-location">Kalanki, Kathmandu</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+  <div class="section-inner">
+    <div class="section-label">Get Your Jar</div>
+    <h2 class="section-title">Order Now</h2>
+    <div class="divider" style="margin-left:auto;margin-right:auto;"></div>
+    <p class="order-text">Fresh, homemade, and prepared in small batches — order yours today before the batch runs out. We deliver across the Kathmandu Valley!</p>
+    <div class="order-info">
+      <div class="order-info-item">📍 Delivery: Kathmandu Valley</div>
+      <div class="order-info-item">📱 +977 9763241769</div>
+      <div class="order-info-item">🕐 Order Today – Freshly Prepared</div>
+    </div>
+    <a href="https://wa.me/9779763241769?text=Hello%2C%20I%20would%20like%20to%20order%20pickles%20from%20Mero%20Ghar%20Ko%20Swad!" class="btn-wa-large" target="_blank">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Order on WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">मेरो घरको स्वाद — Mero Ghar Ko Swad</div>
+  <p>Homemade pickles by Sulochana Shrestha • Kathmandu, Nepal</p>
+  <p style="margin-top:8px">📱 +977 9763241769 • Delivery across Kathmandu Valley</p>
+  <p style="margin-top:16px; font-size:0.8rem; opacity:0.5;">© 2025 Mero Ghar Ko Swad. Made with ❤️ in Kathmandu.</p>
+</footer>
+
+<div class="pattern-border"></div>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/9779763241769?text=Hello%2C%20I%20would%20like%20to%20order%20pickles!" class="float-wa" target="_blank" title="Order on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Hamburger
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('nav-links').classList.toggle('open');
+  });
+
+  // Tab switching
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Smooth scroll close nav
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open'));
+  });
+</script>
+</body>
+</html>
